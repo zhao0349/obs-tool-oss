@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "obs-local-tool"
-version = "0.6.0"
+version = "0.6.1"
 description = "OBS 数据处理工具"
 authors = [{name = "zhao0349", email = "zxy0349@qq.com"}]
 readme = "README.md"

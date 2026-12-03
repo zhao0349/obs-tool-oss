@@ -8,7 +8,7 @@
 - `ALGORITHM_VERSION`：写入导出 CSV 诊断清单（manifest）中的核心分层提取算法版本标识。
 """
 
-__version__ = "0.6.0"
+__version__ = "0.6.1"
 APP_NAME = "OBS 数据处理工具"
 AUTHOR = "zhao0349"
 AUTHOR_URL = "https://github.com/zhao0349"

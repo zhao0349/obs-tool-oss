@@ -201,7 +201,7 @@ class HelpDialog(QDialog):
         python_version = platform.python_version()
         openssl_version = ssl.OPENSSL_VERSION.split()[1]
         self.about.setHtml(
-            f"<h2>{APP_NAME}</h2><p>版本：{__version__} 预览版</p>"
+            f"<h2>{APP_NAME}</h2><p>版本：{__version__}</p>"
             f'<p>作者：<a href="{AUTHOR_URL}">{AUTHOR}</a><br>'
             f'联系作者：<a href="mailto:{AUTHOR_EMAIL}">{AUTHOR_EMAIL}</a></p>'
             f'<p>项目地址：<a href="{PROJECT_URL}">{PROJECT_URL}</a><br>'

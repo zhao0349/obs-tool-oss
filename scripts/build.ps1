@@ -33,17 +33,21 @@ if ($Compiler -eq 'zig') {
 }
 New-Item -ItemType Directory -Force -Path validation | Out-Null
 New-Item -ItemType Directory -Force -Path $OutputDir, $ReportDir | Out-Null
+$env:OBS_VC_RUNTIME_AUDIT = Join-Path (Resolve-Path -LiteralPath $ReportDir) 'vc-runtime-audit.json'
 $version = & $python -c 'from obs_tool import __version__; print(__version__)'
 if ($LASTEXITCODE -ne 0) {
     throw '无法读取版本号'
 }
-$fileName = "OBS 数据处理工具-$version-preview.exe"
+$fileName = "OBS 数据处理工具-$version.exe"
 $argsList = @(
     '-m'
     'nuitka'
     "--mode=$Mode"
     '--update-check=never'
     '--experimental=force-dependencies-pefile'
+    # 静态链接 onefile 引导程序；封包前统一采用 Visual Studio 的 Release x64 CRT。
+    '--include-windows-runtime-dlls=yes'
+    '--user-plugin=scripts/vc_runtime_plugin.py'
     '--enable-plugin=pyside6'
     '--include-package=obs_tool'
     '--include-data-dir=src/obs_tool/assets=obs_tool/assets'
@@ -55,7 +59,7 @@ $argsList = @(
     "--product-version=$version.0"
     '--company-name=zhao0349'
     '--product-name=OBS 数据处理工具'
-    '--file-description=OBS 数据处理工具 预览版'
+    '--file-description=OBS 数据处理工具'
     "--report=$ReportDir/nuitka-report.xml"
     '--assume-yes-for-downloads'
     'scripts/launch.py'
@@ -84,7 +88,7 @@ if ($DisableFreelists) {
 if ($LASTEXITCODE -ne 0) {
     throw "构建失败，查看 $ReportDir/build.log"
 }
-& $python scripts/audit_release.py "$OutputDir/launch.dist" "$ReportDir/payload-audit.json"
+& $python scripts/audit_release.py "$OutputDir/launch.dist" "$ReportDir/payload-audit.json" $env:OBS_VC_RUNTIME_AUDIT
 if ($LASTEXITCODE -ne 0) {
     throw '发行物审计未通过'
 }

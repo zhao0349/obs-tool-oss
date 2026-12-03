@@ -1,10 +1,10 @@
-"""使用合成观测数据全面验收 Nuitka 编译版预览程序，并打包第三方许可证与 SHA-256 校验清单。
+"""使用合成观测数据全面验收 Nuitka 编译的 Windows 程序，并打包第三方许可证与 SHA-256 校验清单。
 
 验收流程：
 1. **编译完备性检查（`compiled_modules`）**：解析 `nuitka-report.xml`，确保所有 `obs_tool.*` 自有模块均已编译为原生扩展或包，无遗漏解释态源码；
 2. **源码与编译版批处理对拍**：生成合成 `.dat` 文件并调用 `compare_preview.py` 验证 CSV 导出与诊断 JSON 完全一致；
 3. **编译版时间校正与 `.bak` 备份验证**：在合成数据上调用 `--correction` 子进程验证只读预览不改原文件、正式保存自动生成字节级一致的 `.bak` 备份；
-4. **交付资产归档**：输出 `dist/OBS-Data-Tool-<version>-preview.exe`、第三方开源许可压缩包及 `SHA256SUMS.txt`。
+4. **交付资产归档**：输出 `dist/OBS-Data-Tool-<version>.exe`、第三方开源许可压缩包及 `SHA256SUMS.txt`。
 """
 
 import hashlib
@@ -66,7 +66,7 @@ def main() -> None:
         ]["version"]
         == __version__
     )
-    exe_path = build_dir / f"OBS 数据处理工具-{__version__}-preview.exe"
+    exe_path = build_dir / f"OBS 数据处理工具-{__version__}.exe"
     own_modules, removed_chars = compiled_modules(
         report_dir / "build/nuitka-report.xml"
     )
@@ -173,7 +173,7 @@ def main() -> None:
     dist_dir = repo_root / "dist"
     dist_dir.mkdir(exist_ok=True)
     # GitHub Release 会规整非 ASCII 资产文件名，因此使用稳定的英文下载文件名
-    shutil.copy2(exe_path, dist_dir / f"OBS-Data-Tool-{__version__}-preview.exe")
+    shutil.copy2(exe_path, dist_dir / f"OBS-Data-Tool-{__version__}.exe")
     notices_dir = report_dir / "third-party"
     # 保持仓库中的相对目录，确保图标说明到许可正文的链接在 ZIP 内仍有效。
     shutil.copytree(repo_root / "docs/licenses", notices_dir / "docs/licenses")
