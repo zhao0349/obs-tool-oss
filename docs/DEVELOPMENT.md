@@ -22,7 +22,7 @@
 
 ## 从零准备环境
 
-项目声明支持 Python 3.11–3.12；源码测试工作流使用 Python 3.12，预览构建工作流固定为 Windows x64、Python 3.12.10。PySide6 6.8.3、Nuitka 4.3 和 Zig 0.16.0 等依赖固定在 `requirements.lock`。以下命令使用 PowerShell 7。
+项目声明支持 Python 3.11–3.12；源码测试工作流使用 Python 3.12，发行构建工作流固定为 Windows x64、Python 3.12.10。PySide6 6.8.3、Nuitka 4.3 和 Zig 0.16.0 等依赖固定在 `requirements.lock`。以下命令使用 PowerShell 7。
 
 已有可用环境时不必重装。新电脑先安装 Python 3.12 x64，再执行（若未安装 Python Launcher，使用对应 python.exe 的完整路径替代首行的 `py -3.12`）：
 
@@ -72,7 +72,9 @@ pwsh -File scripts/dev.ps1 test
 pwsh -File scripts/build.ps1 -Mode onefile -OutputDir build/current -ReportDir validation/build
 ```
 
-输出为 `build/current/OBS 数据处理工具-<版本号>-preview.exe`（文件名随源码版本变化）。脚本从 `scripts/launch.py` 编译 `src/obs_tool`，读取运行资源及 `assets/branding/app-icon-v1/windows/obs-tool.ico`，并检查最终载荷。Zig 编译器由 requirements.lock 固定并安装在当前虚拟环境，构建脚本显式选用它；不再依赖历史缓存或未锁定的自动下载。首次安装依赖及必要辅助工具需要网络；下载失败时不能以旧 EXE 充当成功结果。默认 Zig，无需另装 Visual Studio；MSVC 为可选路线。
+输出为 `build/current/OBS 数据处理工具-<版本号>.exe`（文件名随源码版本变化）。脚本从 `scripts/launch.py` 编译 `src/obs_tool`，读取运行资源及 `assets/branding/app-icon-v1/windows/obs-tool.ico`，并检查最终载荷。默认编译器 Zig 由 requirements.lock 固定并安装在当前虚拟环境中，MSVC 为可选编译器。首次安装依赖及必要辅助工具需要网络。
+
+重新构建 Windows 分发包时，锁定版本的 Nuitka 会自动从 Visual Studio 的 `VC/Redist/MSVC/<版本>/x64/Microsoft.VC*.CRT/` 获取原版 x64 Release CRT，使用上面的构建命令即可。使用 Zig 编译时也需要该 REDIST。本机没有可用的 REDIST 时，可在本仓库的 GitHub Actions 手动运行 Windows 构建工作流。最终 EXE 随附所需的运行库，用户无需另行安装。[微软再分发说明](https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files)
 
 构建日志和审计报告写入 `ReportDir`。需验证源码与编译版数值一致时，使用合成批次和独立输出目录：
 
@@ -126,7 +128,7 @@ git push -u origin feature/short-description
 
 Actions 保持最小读取权限、固定完整提交 SHA 和 `persist-credentials: false`。不使用 `pull_request_target` 执行外部 PR 代码，不把凭据传给贡献者代码，不自动批准 PR 或合并。仓库安全配置以 GitHub 实际设置为准。
 
-`.github/workflows/test.yml` 在 `main` 推送、Pull Request 和手动触发时，以 Windows runner、Python 3.12 与锁定的 PySide6 依赖运行合成数据测试。工作流仅有 `contents: read` 权限，第三方 Actions 固定到提交，不自动打包、发布或上传测试产物。云端无界面测试不能代替真实 GUI 外观、Windows 10/11 无 Python 环境、发行物和许可验收。维护者通过 `build-preview.yml` 手动安排官方预览版构建。
+`.github/workflows/test.yml` 在 `main` 推送、Pull Request 和手动触发时，以 Windows runner、Python 3.12 与锁定的 PySide6 依赖运行合成数据测试。工作流仅有 `contents: read` 权限，第三方 Actions 固定到提交，不自动打包、发布或上传测试产物。云端无界面测试不能代替真实 GUI 外观、Windows 10/11 无 Python 环境、发行物和许可验收。维护者手动触发 `Build Windows distribution`（`build-preview.yml`）构建 Windows 发行包。
 
 参考：[GitHub Python 测试工作流](https://docs.github.com/en/actions/tutorials/build-and-test-code/python)。CI 只安装测试所需运行依赖；本地从零构建仍按 `requirements.lock` 安装完整构建依赖。
 
@@ -141,17 +143,17 @@ Actions 保持最小读取权限、固定完整提交 SHA 和 `persist-credentia
 
 Issues 与 PR 记录问题、评审和验证结果，ROADMAP 集中维护产品边界和待验收事项。公开日志、截图和附件只使用合成或经确认可分享的材料，不包含真实业务数据、用户配置或凭据。
 
-源码测试工作流不上传 artifacts；预览构建的交付及失败诊断 artifacts 当前保留 14 天，日志遵循平台与仓库设置。正式 Release 按版本提供交付文件和对应源码，不受临时 artifacts 到期策略影响。新增工作流应说明权限、资源需求、超时及产物保留期。
+源码测试工作流不上传 artifacts；Windows 发行构建的交付及失败诊断 artifacts 当前保留 14 天，日志遵循平台与仓库设置。正式 Release 按版本提供交付文件和对应源码，不受临时 artifacts 到期策略影响。新增工作流应说明权限、资源需求、超时及产物保留期。
 
-## 预览版发布流程
+## Windows 发布流程
 
 维护者确定发布版本后，通过 PR 同步 `pyproject.toml`、`src/obs_tool/__init__.py` 中的版本号及 CHANGELOG。测试通过并合并后，手动触发 `build-preview.yml`，在 Windows runner 安装锁定依赖，执行 onefile 构建、载荷审计、自有模块编译检查、3 个合成测点的源码/EXE 对照及编译版时间校正备份检查。工作流只有读取权限，不创建 Release；上传交付文件及必要验证 JSON，保留 14 天。
 
-下载本次产物核对 SHA256，并在本机执行最终 EXE 的 `--verify-ui`。无 Python 目标电脑等未覆盖事项如实保留。通过检查后，将精确构建提交标记为 `v<版本>`，创建 draft prerelease，上传 EXE、第三方通知 ZIP 和 SHA256SUMS.txt，核对资产完整后发布；不使用 latest，不覆盖既有标签或资产。Release 资产长期保留；公开前按第三方说明核实对应源码、图标许可和最终组合物的分发条件。
+下载本次产物核对 SHA256，并在本机执行最终 EXE 的 `--verify-ui`。无 Python 目标电脑等未覆盖事项如实保留。通过检查后，将精确构建提交标记为 `v<版本>`，创建 Release 草稿，上传 EXE、第三方通知 ZIP 和 `SHA256SUMS.txt`，核对远端附件的名称、大小和 SHA-256 后发布。正式版可标记为 Latest，预览版勾选 pre-release。保留既有标签与资产。Release 资产长期保留；公开前按第三方说明核实对应源码、图标许可和最终组合物的分发条件。
 
 云端构建固定使用 Python 3.12.10，其余依赖沿用 requirements.lock；关于页显示实际 Python/OpenSSL 版本。验证报告记录运行时版本。Nuitka 报告内的 XML 1.0 禁用控制字符仅在解析副本中去除并记录数量，其他 XML 错误及非编译模块仍拒绝；失败时保留最小构建诊断 artifact 14 天，不上传未验证 EXE。
 
-GitHub 会规范化中文资产名，`verify_preview.py` 在交付整理阶段使用 `OBS-Data-Tool-<版本>-preview.exe` 并据此生成校验清单；构建目录内中文名称及程序显示名称不变。
+GitHub 会规范化中文资产名，`verify_preview.py` 在交付整理阶段使用 `OBS-Data-Tool-<版本>.exe` 并据此生成校验清单；构建目录内中文名称及程序显示名称不变。
 
 许可范围见根目录 LICENSE、ASSET_LICENSE.md 和第三方说明。GPL 代码允许商业使用；图标有单独的非商业限制。
 

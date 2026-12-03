@@ -1,5 +1,6 @@
 """验证 Nuitka 编译报告与发行目录的生成物、数据排除规则。"""
 
+import hashlib
 import importlib.util
 import json
 from pathlib import Path
@@ -55,7 +56,12 @@ class ReportTests(unittest.TestCase):
 class PayloadAuditTests(unittest.TestCase):
     """使用微型合成目录验证发行审计，不构建 EXE 或读取实际观测。"""
 
-    def check_payload(self, relative_path: str, expected_pass: bool) -> None:
+    def check_payload(
+        self,
+        relative_path: str,
+        expected_pass: bool,
+        runtime_reference: bytes | None = None,
+    ) -> None:
         """检查指定目录项的退出码、报告结论及拒绝清单。"""
         script = Path(__file__).resolve().parents[1] / "scripts/audit_release.py"
         with tempfile.TemporaryDirectory() as directory:
@@ -65,8 +71,17 @@ class PayloadAuditTests(unittest.TestCase):
             entry.parent.mkdir(parents=True)
             entry.write_bytes(b"synthetic fixture")
             report_path = root / "report.json"
+            args = [sys.executable, "-B", str(script), str(payload), str(report_path)]
+            if runtime_reference is not None:
+                manifest = root / "vc-runtime-audit.json"
+                expected_hash = hashlib.sha256(runtime_reference).hexdigest()
+                manifest.write_text(
+                    json.dumps({"files": {relative_path.lower(): expected_hash}}),
+                    encoding="utf-8",
+                )
+                args.append(str(manifest))
             result = subprocess.run(
-                [sys.executable, "-B", str(script), str(payload), str(report_path)],
+                args,
                 capture_output=True,
                 timeout=10,
             )
@@ -101,6 +116,21 @@ class PayloadAuditTests(unittest.TestCase):
     def test_runtime_resources_remain_allowed(self) -> None:
         """必要运行资源不因目录排除规则而被拒绝。"""
         self.check_payload("obs_tool/assets/icon.png", True)
+
+    def test_windows_runtime_requires_matching_redist(self) -> None:
+        """各目录中的 VC++ DLL 只接受原版字节与路径；Qt DLL 按普通载荷审计。"""
+        for path in (
+            "MSVCP140.dll",
+            "PySide6/MSVCP140_1.DLL",
+            "VCRUNTIME140_1.dll",
+            "lib/nested/vcruntime140.dll",
+            "lib/ConCrt140.DLL",
+        ):
+            with self.subTest(path=path):
+                self.check_payload(path, False)
+        self.check_payload("PySide6/Qt6Core.dll", True)
+        self.check_payload("MSVCP140.dll", True, runtime_reference=b"synthetic fixture")
+        self.check_payload("lib/VCRUNTIME140.dll", False, runtime_reference=b"different")
 
 
 if __name__ == "__main__":

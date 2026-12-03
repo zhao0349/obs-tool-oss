@@ -11,6 +11,6 @@
 | libffi | Copyright © Anthony Green、Red Hat, Inc. 及其他贡献者；见 LIBFFI-LICENSE.txt。 |
 | Nuitka | Copyright © Kay Hayen 及贡献者；见 NUITKA-LICENSE.txt 和 NUITKA-LICENSE-RUNTIME.txt，运行时例外正文完整保留。 |
 | zstd | 见 ZSTD-LICENSE.txt。 |
-| Microsoft Visual C++ 运行时 | 微软可再分发组件，非本项目开源代码；发行时保留实际 DLL 内嵌版权资料。 |
+| Microsoft Visual C++ v14 x64 运行库 | 版权所有 Microsoft Corporation。EXE 随附 Visual Studio REDIST 目录内未经修改的 x64 Release CRT 文件，适用微软软件许可条款。再分发须保留微软权属标识及对微软组件的许可保护，详见[本包的再分发说明](../THIRD_PARTY_NOTICES.md)和[微软官方说明](https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files)。CPython Windows 二进制自身的附加条款见 PYTHON-LICENSE.txt。 |
 
 对应源码获取地址及归档校验值见 SOURCES.txt。最终发行的对应源码与分发要求见 ../THIRD_PARTY_NOTICES.md。

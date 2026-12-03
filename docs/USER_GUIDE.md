@@ -14,7 +14,11 @@
 
 ## 2. 启动、主界面与术语
 
-软件统一名称为“OBS 数据处理工具”：主窗口标题显示名称与版本号，左上角标题和“帮助→关于”显示同一名称。后续构建文件名为 `OBS 数据处理工具-<版本号>-preview.exe`，整理到 GitHub 交付时使用 `OBS-Data-Tool-<版本号>-preview.exe`。发布版双击 EXE 运行，不要求用户安装 Python 或手动解压依赖，首次启动可能稍候。源码开发入口为根目录“启动开发版.cmd”或 `pwsh -File scripts/dev.ps1 gui`，这两项不是最终用户操作步骤。主要目标系统是 Windows 10/11；真实无 Python 目标电脑、系统 DPI 切换和多屏等仍有待验收，不能写成已在所有电脑验证通过。
+软件统一名称为“OBS 数据处理工具”：主窗口标题显示名称与版本号，左上角标题和“帮助→关于”显示同一名称。构建文件名为 `OBS 数据处理工具-<版本号>.exe`，GitHub 交付文件名为 `OBS-Data-Tool-<版本号>.exe`。
+
+Windows x64 单文件程序随附所需的 Python 和 Microsoft Visual C++ v14 x64 运行库，双击 EXE 即可运行。用户无需预装这些组件或手动解压，首次启动可能稍候。
+
+源码开发入口为根目录“启动开发版.cmd”或 `pwsh -File scripts/dev.ps1 gui`。主要目标系统是 Windows 10/11；真实无 Python 目标电脑、系统 DPI 切换和多屏等仍有待验收。
 
 主界面右上角为“实用工具”“帮助”“高级设置”；中间有“数据与设置”“处理结果”两页；底部显示状态、处理时的进度和“取消任务”。“帮助”内有“使用帮助”“关于”，后者显示版本、作者 zhao0349（链接至 https://github.com/zhao0349）、联系邮箱 zxy0349@qq.com（mailto 链接）、项目地址 https://github.com/zhao0349/obs-tool-oss、反馈问题入口 https://github.com/zhao0349/obs-tool-oss/issues、代码许可 GPL-3.0-or-later、图标许可 CC BY-NC-SA 4.0 和第三方项目链接；邮箱链接调用系统邮件程序，网页链接调用默认浏览器，访问网页需要网络，本地数据处理本身不依赖在线账号。
 

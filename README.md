@@ -34,7 +34,7 @@
 
 ## 下载与运行
 
-- **发行状态**：开源版本暂未发布二进制程序。请按[开发指南](docs/DEVELOPMENT.md)安装锁定依赖后运行源码；未来交付以本仓库 Releases 为准。
+- **Windows x64**：从 [0.6.1 正式版](https://github.com/zhao0349/obs-tool-oss/releases/tag/v0.6.1) 下载 `OBS-Data-Tool-0.6.1.exe` 后双击运行。程序随附所需的 Python 和 Microsoft Visual C++ x64 运行库，无需预先安装。发行页同时提供 SHA-256 校验清单、许可通知和本版源码。
 - **源码开发模式启动**（已按开发指南配置 `.venv-obs-release` 环境）：
   双击仓库根目录下的 `启动开发版.cmd`，或在 PowerShell 7 中执行：
 

@@ -1,4 +1,4 @@
-name: Build Windows preview
+name: Build Windows distribution
 
 on:
   workflow_dispatch:
@@ -49,7 +49,7 @@ jobs:
       - name: Upload verified delivery and evidence
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
-          name: windows-preview-${{ github.sha }}
+          name: windows-distribution-${{ github.sha }}
           path: |
             dist/*
             validation/release/build/*audit.json
