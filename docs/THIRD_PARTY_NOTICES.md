@@ -16,7 +16,7 @@
 | zstandard | 0.25.0，构建/压缩支撑 | Python 绑定 BSD-3-Clause；底层 zstd 及实际编入部分按各自许可。 |
 | ordered-set | 4.1.0，构建工具依赖 | MIT；[上游](https://github.com/rspeer/ordered-set)。 |
 | ziglang | 0.16.0，构建编译器 | Zig 主体 MIT；工具链所含 LLVM、C 库等有各自许可，不能概括为全部 MIT。[上游](https://github.com/ziglang/zig)。 |
-| setuptools | 84.0.0，构建后端 | MIT；[上游](https://github.com/pypa/setuptools)。 |
+| setuptools | 84.1.0，构建后端 | MIT；[上游](https://github.com/pypa/setuptools)。 |
 | Microsoft Visual C++ v14 x64 运行库 | 0.6.1 单文件程序随附 Visual Studio 官方 REDIST 的 x64 Release CRT 文件 | 版权所有 Microsoft Corporation。DLL 保持微软发布时的内容，适用微软软件许可条款。用户无需预装运行库。[微软运行库说明及获取入口](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist/) |
 
 ## 保留的许可资料

@@ -5,5 +5,5 @@ PySide6_Addons==6.8.3
 PySide6_Essentials==6.8.3
 shiboken6==6.8.3
 zstandard==0.25.0
-setuptools==84.0.0
+setuptools==84.1.0
 ziglang==0.16.0

@@ -8,6 +8,8 @@
 
 本仓库的首个发行版本为 [0.6.1](https://github.com/zhao0349/obs-tool-oss/releases/tag/v0.6.1)，面向 Windows x64。发行页记录该版的下载文件、构建提交和验证范围。当前实现包括 DAT 动态列识别、逐测点输入隔离、水深估算与确认、单点/批量配置、分层采样、CSV 导出、过程线核查和时间校正四步向导。功能与参数详见 USER_GUIDE。
 
+0.6.1 发布后的源码构建使用 `setuptools 84.1.0`，修复了 [GHSA-xmj3-9gf7-h52w](https://github.com/pypa/setuptools/security/advisories/GHSA-xmj3-9gf7-h52w) 中的 Windows 安装路径问题。
+
 源码回归由 [Actions](https://github.com/zhao0349/obs-tool-oss/actions/workflows/test.yml) 执行，覆盖 Windows 合成数据与 Qt 控件测试，以及 Ubuntu 的原子写入回归。测试结果按具体提交查看，不代表以下产品验收已经完成。
 
 ## 发行维护
